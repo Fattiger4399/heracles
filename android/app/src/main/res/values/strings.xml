@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">海格力斯</string>
+    <string name="title_activity_main">海格力斯</string>
+    <string name="package_name">ai.heracles.timer</string>
+    <string name="custom_url_scheme">ai.heracles.timer</string>
+</resources>

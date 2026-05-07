@@ -1,0 +1,17 @@
+{
+  "name": "海格力斯组间歇计时器",
+  "short_name": "海格力斯",
+  "description": "面向力量训练者的组间歇计时应用，可解析训练计划并在每组开始时响铃提醒。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#081120",
+  "theme_color": "#121826",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

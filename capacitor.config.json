@@ -1,0 +1,6 @@
+{
+  "appId": "ai.heracles.timer",
+  "appName": "海格力斯",
+  "webDir": "web",
+  "bundledWebRuntime": false
+}

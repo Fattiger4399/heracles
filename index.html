@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121826" />
+    <meta
+      name="description"
+      content="海格力斯：面向力量训练者的组间歇计时器，支持训练计划解析、组间提醒与移动端使用。"
+    />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>海格力斯 · 组间歇计时器</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Heracles MVP</p>
+          <h1>海格力斯 · 力量训练组间歇计时器</h1>
+          <p class="hero-copy">
+            针对力量训练场景，按照训练计划里的动作和组数生成计时节奏；开始训练后，在每一组开始时响铃提醒。
+          </p>
+        </div>
+        <div class="hero-note card soft-card">
+          <h2>已实现的第一个功能</h2>
+          <ul>
+            <li>解析你粘贴的训练计划表</li>
+            <li>选择当前动作，设置组间歇时长</li>
+            <li>按开始时间生成每组响铃时间</li>
+            <li>支持安卓 / iPhone 浏览器与添加到主屏幕</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">步骤 1</p>
+              <h2>导入训练计划</h2>
+            </div>
+            <div class="inline-actions">
+              <button id="loadSampleButton" class="ghost-button" type="button">载入示例计划</button>
+              <button id="parsePlanButton" class="primary-button" type="button">重新解析</button>
+            </div>
+          </div>
+
+          <label class="field-label" for="planInput">粘贴 Markdown 表格</label>
+          <textarea
+            id="planInput"
+            spellcheck="false"
+            placeholder="把训练计划表粘贴到这里，程序会自动提取动作、组数、次数和重量。"
+          ></textarea>
+          <p id="planStatus" class="hint"></p>
+        </section>
+
+        <section class="panel card">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">步骤 2</p>
+              <h2>选择动作并设置节奏</h2>
+            </div>
+          </div>
+
+          <div id="exerciseList" class="exercise-list"></div>
+
+          <div class="settings-grid">
+            <label class="field">
+              <span>开始训练时间</span>
+              <input id="startTimeInput" type="datetime-local" />
+            </label>
+            <label class="field">
+              <span>组间歇（分钟）</span>
+              <input id="restMinutesInput" type="number" min="0.5" max="30" step="0.5" value="6" />
+            </label>
+            <label class="checkbox-field">
+              <input id="notificationToggle" type="checkbox" checked />
+              <span>允许浏览器通知</span>
+            </label>
+            <label class="field">
+              <span>响铃模式</span>
+              <select id="ringModeSelect">
+                <option value="short">短铃 1 次</option>
+                <option value="standard" selected>连续提醒 6 秒</option>
+                <option value="intense">强提醒 12 秒</option>
+              </select>
+            </label>
+            <label class="checkbox-field">
+              <input id="vibrationToggle" type="checkbox" checked />
+              <span>响铃时同时振动</span>
+            </label>
+          </div>
+
+          <div id="selectedExerciseSummary" class="summary-box"></div>
+
+          <div class="quick-actions">
+            <button id="startButton" class="primary-button" type="button">开始计时</button>
+            <button id="pauseButton" class="ghost-button" type="button">暂停</button>
+            <button id="resumeButton" class="ghost-button" type="button">继续</button>
+            <button id="nextSetButton" class="ghost-button" type="button">立即开始下一组</button>
+            <button id="delayButton" class="ghost-button" type="button">延长 30 秒</button>
+            <button id="ringButton" class="ghost-button" type="button">试响铃</button>
+            <button id="stopRingButton" class="danger-button" type="button">停止响铃</button>
+            <button id="resetButton" class="danger-button" type="button">重置本次训练</button>
+          </div>
+        </section>
+
+        <section class="panel card monitor-panel">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">步骤 3</p>
+              <h2>执行中的训练会话</h2>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span>当前动作</span>
+              <strong id="metricExercise">未选择</strong>
+            </article>
+            <article class="metric-card">
+              <span>会话状态</span>
+              <strong id="metricStatus">未开始</strong>
+            </article>
+            <article class="metric-card">
+              <span>下一组</span>
+              <strong id="metricNextSet">—</strong>
+            </article>
+            <article class="metric-card emphasis-card">
+              <span>倒计时</span>
+              <strong id="metricCountdown">00:00</strong>
+            </article>
+            <article class="metric-card">
+              <span>下一次响铃</span>
+              <strong id="metricNextRing">—</strong>
+            </article>
+          </div>
+
+          <div class="timeline-wrapper">
+            <div>
+              <h3>组次时间轴</h3>
+              <ol id="timelineList" class="timeline-list"></ol>
+            </div>
+            <div>
+              <h3>事件记录</h3>
+              <ul id="eventLog" class="event-log"></ul>
+            </div>
+          </div>
+
+          <p class="footnote">
+            提示：浏览器在后台或锁屏状态下的提醒能力受系统限制。为了稳定响铃，训练时建议将页面保持在前台，或添加到主屏幕后使用。
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

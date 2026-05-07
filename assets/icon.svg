@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="海格力斯图标">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#59c1ff" />
+      <stop offset="100%" stop-color="#1e90ff" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#081120" />
+  <path
+    d="M73 60h36v48h38V60h36v136h-36v-54h-38v54H73V60Zm111 0h18l12 18 12-18h18l-21 32 24 36h-19l-14-21-14 21h-18l23-35-21-33Z"
+    fill="url(#g)"
+  />
+</svg>
